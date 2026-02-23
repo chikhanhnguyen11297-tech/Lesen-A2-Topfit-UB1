@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Philip Köster: Der goldene Surfer - Interaktive Übung</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 20px auto; padding: 20px; background-color: #f4f7f6; }
+        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        
+        /* Text Section */
+        #reading-text { background: #eef2f5; padding: 20px; border-radius: 5px; margin-bottom: 30px; }
+        .evidence { transition: background-color 0.5s ease; padding: 2px 4px; border-radius: 3px; }
+        .highlight { background-color: #ffeb3b; font-weight: bold; }
+
+        /* Questions Section */
+        .question-block { margin-bottom: 25px; padding: 15px; border-left: 5px solid #bdc3c7; background: #fff; }
+        .question-block.correct { border-left-color: #2ecc71; }
+        .question-text { font-weight: bold; margin-bottom: 10px; }
+        
+        .options { display: flex; flex-direction: column; gap: 8px; }
+        button { 
+            text-align: left; padding: 10px; border: 1px solid #ddd; border-radius: 4px; 
+            background: white; cursor: pointer; transition: 0.3s; 
+        }
+        button:hover { background: #f0f0f0; }
+        button.wrong { background-color: #ffcccc; border-color: #ff0000; }
+        button.correct-choice { background-color: #d4edda; border-color: #28a745; cursor: default; }
+        
+        .feedback { margin-top: 10px; font-weight: bold; min-height: 24px; }
+        .feedback.error { color: #e74c3c; }
+        .feedback.success { color: #27ae60; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Philip Köster: der goldene Surfer</h1>
+    
+    <div id="reading-text">
+        <p>Philip Köster, das deutsche Wunderkind, wird schon mit 17 Windsurf-Weltmeister.</p>
+        <p>
+            Wie hat es angefangen? <span id="ev-1" class="evidence">Seine Eltern leben seit 1980 auf der spanischen Insel Gran Canaria, direkt am Strand Vargas.</span> 
+            Der ist super fürs Windsurfen. Beide sind Surflehrer und haben bis heute eine Surf-Schule. 
+            <span id="ev-0" class="evidence">So hat Philip schon mit 8 Jahren von seinen Eltern das Surfen gelernt</span> und ist ein Profi geworden.
+        </p>
+        <p>
+            Einen Trainer hat er nicht. Das meiste lernt er allein mit Videos aus dem Internet. Er probiert dann einfach aus, was er bei den anderen gesehen hat. <span id="ev-2" class="evidence">Sein Vater hilft ihm mit seinen Tipps natürlich auch.</span>
+        </p>
+        <p>
+            <span id="ev-3" class="evidence">Mit der Schule hat er aufgehört, weil er ohne Schulstress surfen wollte.</span> Das Abitur macht er vielleicht später.
+        </p>
+        <p>
+Und sein Alltag? Bis zu 8 Stunden trainiert er täglich. <span id="ev-4" class="evidence">Nur wenn wenig Wind ist, frühstückt er in Ruhe</span>, liest seine Mails, trifft sich mit Freunden zum Wellenreiten oder fährt Rad.
+        </p>
+        <p>
+            Natürlich reist er auch viel, am liebsten nach Australien. Aber er hat auch schon viele andere schöne Länder wie Mauritius, Thailand und Griechenland gesehen.
+            <span id="ev-5" class="evidence">Oft kommt er nach Deutschland und besucht seine Großeltern in Hamburg</span>, denn seine Eltern kommen ja aus Hamburg.
+        </p>
+    </div>
+
+    <hr>
+
+    <div id="quiz">
+        <div class="question-block" id="q0">
+            <div class="question-text">0. Philip Köster hat ... surfen gelernt.</div>
+            <div class="options">
+                <button onclick="checkAnswer(0, 'a', this)">a) mit 17 Jahren</button>
+                <button onclick="checkAnswer(0, 'b', this)">b) mit 10 Jahren</button>
+                <button onclick="checkAnswer(0, 'c', this)">c) mit 8 Jahren</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" id="q1">
+            <div class="question-text">1. Philip Köster wohnt ...</div>
+            <div class="options">
+                <button onclick="checkAnswer(1, 'a', this)">a) in Deutschland.</button>
+                <button onclick="checkAnswer(1, 'b', this)">b) direkt am Meer.</button>
+                <button onclick="checkAnswer(1, 'c', this)">c) seit acht Jahren auf Gran Canaria.</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" id="q2">
+            <div class="question-text">2. Philip Köster hat ...</div>
+            <div class="options">
+                <button onclick="checkAnswer(2, 'a', this)">a) allein surfen gelernt.</button>
+                <button onclick="checkAnswer(2, 'b', this)">b) mit einem spanischen Surflehrer trainiert.</button>
+                <button onclick="checkAnswer(2, 'c', this)">c) von seinem Vater und seiner Mutter surfen gelernt.</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" id="q3">
+            <div class="question-text">3. Mit der Schule hat Philip aufgehört, ...</div>
+            <div class="options">
+                <button onclick="checkAnswer(3, 'a', this)">a) weil er sein Abitur nicht machen wollte.</button>
+                <button onclick="checkAnswer(3, 'b', this)">b) weil er kein guter Schüler war.</button>
+                <button onclick="checkAnswer(3, 'c', this)">c) weil er mit der Schule und dem Training viel Stress hatte.</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" id="q4">
+            <div class="question-text">4. Philip Köster kann ...</div>
+            <div class="options">
+<button onclick="checkAnswer(4, 'a', this)">a) jeden Tag in Ruhe frühstücken.</button>
+                <button onclick="checkAnswer(4, 'b', this)">b) in Ruhe frühstücken, wenn der Wind nicht stark ist.</button>
+                <button onclick="checkAnswer(4, 'c', this)">c) in Ruhe frühstücken, wenn er 8 Stunden trainiert.</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="question-block" id="q5">
+            <div class="question-text">5. Philip Köster kommt oft nach Deutschland, ...</div>
+            <div class="options">
+                <button onclick="checkAnswer(5, 'a', this)">a) weil er seine Großeltern besuchen möchte.</button>
+                <button onclick="checkAnswer(5, 'b', this)">b) weil er seine Eltern besuchen möchte.</button>
+                <button onclick="checkAnswer(5, 'c', this)">c) weil er surfen möchte.</button>
+            </div>
+            <div class="feedback"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const answers = {
+        0: 'c',
+        1: 'b',
+        2: 'c',
+        3: 'c',
+        4: 'b',
+        5: 'a'
+    };
+
+    function checkAnswer(qNum, choice, btn) {
+        const block = document.getElementById('q' + qNum);
+        const feedback = block.querySelector('.feedback');
+        const buttons = block.querySelectorAll('button');
+
+        if (choice === answers[qNum]) {
+            // Correct logic
+            feedback.innerHTML = "Richtig! ✓";
+            feedback.className = "feedback success";
+            block.classList.add('correct');
+            
+            // Highlight text evidence
+            document.getElementById('ev-' + qNum).classList.add('highlight');
+            
+            // Disable other buttons
+            buttons.forEach(b => {
+                b.disabled = true;
+                if(b === btn) b.classList.add('correct-choice');
+            });
+        } else {
+            // Wrong logic
+            feedback.innerHTML = "Falsch. Versuch es noch einmal!";
+            feedback.className = "feedback error";
+            btn.classList.add('wrong');
+            
+            // Remove wrong class after 1 second to allow retry feel
+            setTimeout(() => {
+                btn.classList.remove('wrong');
+            }, 1000);
+        }
+    }
+</script>
+
+</body>
+</html>
